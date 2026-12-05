@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Card Match Game</title>
 
-    <!-- Load the CSS generated from our SASS stylesheet. -->
+    <!-- Load the CSS compiled from SASS. -->
     <link rel="stylesheet" href="../dist/styles.css" />
 
     <!-- Load the JavaScript compiled from TypeScript. -->
@@ -14,32 +14,47 @@
 
   <body>
     <!-- ==================================================
-         1. GAME HEADER
-         ================================================== -->
-    <header class="game-header">
-      <h1>Card Match</h1>
-      <p>Find all three matching pairs before your attempts run out!</p>
-    </header>
-
-    <!-- ==================================================
-         2. MAIN GAME AREA
+         1. MAIN GAME CONTAINER
          ================================================== -->
     <main class="game-container">
-      <!-- Display the number of attempts remaining. -->
-      <section class="game-status" aria-label="Game status">
-        <p>Attempts Remaining: <span id="attempts">3</span></p>
-        <p id="message" aria-live="polite">Choose two cards to find a match!</p>
-      </section>
+      <!-- ==================================================
+           2. GAME HEADER AND ATTEMPTS
+           ================================================== -->
+      <div class="game-top">
+        <header class="game-header">
+          <h1>Card Match</h1>
+          <p>Find all three matching pairs before your attempts run out!</p>
+        </header>
 
-      <!-- TypeScript will create and display our six cards here. -->
+        <!-- TypeScript updates the remaining attempts. -->
+        <div class="game-status">
+          <p>
+            Attempts left:
+            <span id="attempts">3</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- ==================================================
+           3. CARD GRID
+           ================================================== -->
+      <!-- TypeScript dynamically generates six cards here. -->
       <section
         id="card-grid"
         class="card-grid"
         aria-label="Memory matching cards"
       ></section>
 
-      <!-- Allow the player to start another round. -->
-      <button id="restart-button" type="button">New Game</button>
+      <!-- ==================================================
+           4. GAME FEEDBACK AND RESTART BUTTON
+           ================================================== -->
+      <div class="game-bottom">
+        <!-- Display game instructions and win/loss messages. -->
+        <p id="message" aria-live="polite">Choose two cards to find a match!</p>
+
+        <!-- Restart with new shuffled card values. -->
+        <button id="restart-button" type="button">Start Over!</button>
+      </div>
     </main>
   </body>
 </html>

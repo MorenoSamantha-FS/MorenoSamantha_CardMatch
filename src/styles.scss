@@ -1,0 +1,234 @@
+/* ==========================================================
+   CARD MATCH GAME - MAIN STYLESHEET
+   ========================================================== */
+
+// Import the font weights specified in the style guide.
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@500;700&display=swap");
+
+/* ==========================================================
+   1. GLOBAL STYLES
+   ========================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  font-family: "Open Sans", sans-serif;
+  color: #ffffff;
+  background-color: #1c531d;
+}
+
+/* ==========================================================
+   2. MAIN GAME CONTAINER
+   ========================================================== */
+
+// Center the game and keep it at a manageable width.
+.game-container {
+  width: 90%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 35px 0 50px;
+}
+
+/* ==========================================================
+   3. HEADER AND ATTEMPTS
+   ========================================================== */
+
+// Place the title on the left and attempts on the right.
+.game-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.game-header {
+  text-align: left;
+
+  h1 {
+    margin: 0 0 5px;
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  p {
+    max-width: 270px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+.game-status {
+  text-align: right;
+
+  p {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  #attempts {
+    color: #ffffff;
+  }
+}
+
+/* ==========================================================
+   4. CARD GRID
+   ========================================================== */
+
+// Keep the six required cards in three columns and two rows.
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto 30px;
+}
+
+/* ==========================================================
+   5. INDIVIDUAL CARDS
+   ========================================================== */
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+
+  background-color: #ffffff;
+  border: 2px solid #e5e5e5;
+  border-radius: 5px;
+
+  color: #707070;
+  font-family: inherit;
+  font-size: 54px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  // Display the supplied card-back image while face down.
+  &.face-down {
+    background-image: url("../src/images/card-flip-card-image.png");
+    background-color: #ffffff;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    // Hide the placeholder question mark.
+    color: transparent;
+  }
+
+  // Matched cards stay revealed without changing their
+  // appearance away from the professor's reference.
+  &.matched {
+    background-color: #ffffff;
+    border-color: #e5e5e5;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #238ab6;
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+/* ==========================================================
+   6. GAME FEEDBACK
+   ========================================================== */
+
+.game-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+
+  text-align: center;
+
+  #message {
+    margin: 0;
+    min-height: 28px;
+    font-size: 20px;
+    font-weight: 700;
+  }
+}
+
+/* ==========================================================
+   7. START OVER BUTTON
+   ========================================================== */
+
+#restart-button {
+  min-width: 165px;
+  padding: 10px 22px;
+
+  background-color: #238ab6;
+  border: none;
+  border-radius: 4px;
+
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  &:hover {
+    background-color: #1c7299;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+  }
+}
+
+/* ==========================================================
+   8. RESPONSIVE STYLES
+   ========================================================== */
+
+@media (max-width: 600px) {
+  .game-container {
+    width: 92%;
+    padding-top: 25px;
+  }
+
+  .game-top {
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+
+  .game-status {
+    text-align: left;
+
+    p {
+      font-size: 18px;
+    }
+  }
+
+  .card-grid {
+    gap: 8px;
+  }
+
+  .card {
+    font-size: 36px;
+  }
+
+  .game-bottom #message {
+    font-size: 17px;
+  }
+}
