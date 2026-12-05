@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Card Match Game</title>
+
+    <!-- Load the CSS generated from our SASS stylesheet. -->
+    <link rel="stylesheet" href="../dist/styles.css" />
+
+    <!-- Load the JavaScript compiled from TypeScript. -->
+    <script src="../dist/index.js" defer></script>
+  </head>
+
+  <body>
+    <!-- ==================================================
+         1. GAME HEADER
+         ================================================== -->
+    <header class="game-header">
+      <h1>Card Match</h1>
+      <p>Find all three matching pairs before your attempts run out!</p>
+    </header>
+
+    <!-- ==================================================
+         2. MAIN GAME AREA
+         ================================================== -->
+    <main class="game-container">
+      <!-- Display the number of attempts remaining. -->
+      <section class="game-status" aria-label="Game status">
+        <p>Attempts Remaining: <span id="attempts">3</span></p>
+        <p id="message" aria-live="polite">Choose two cards to find a match!</p>
+      </section>
+
+      <!-- TypeScript will create and display our six cards here. -->
+      <section
+        id="card-grid"
+        class="card-grid"
+        aria-label="Memory matching cards"
+      ></section>
+
+      <!-- Allow the player to start another round. -->
+      <button id="restart-button" type="button">New Game</button>
+    </main>
+  </body>
+</html>
